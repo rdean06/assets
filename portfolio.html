@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My i.c.stars Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --coral:   #FF6B6B;
+      --gold:    #FFD166;
+      --mint:    #06D6A0;
+      --sky:     #118AB2;
+      --navy:    #073B4C;
+      --purple:  #9B5DE5;
+      --bg:      #FAFAF7;
+      --text:    #1a1a2e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(250,250,247,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(0,0,0,0.07);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+    .nav-logo span { color: var(--coral); }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 0.25rem;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    nav ul li a:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 8rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blobs {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--coral); top: -100px; right: -100px; animation-delay: 0s; }
+    .blob-2 { width: 350px; height: 350px; background: var(--gold);  bottom: 50px; left: -80px;  animation-delay: 2s; }
+    .blob-3 { width: 280px; height: 280px; background: var(--mint);  top: 40%;    right: 20%;   animation-delay: 4s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(20px, -30px) scale(1.05); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    h1.hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      color: var(--navy);
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    h1.hero-name .accent { color: var(--coral); }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      max-width: 540px;
+      color: #444;
+      line-height: 1.6;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 2rem;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .chip {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1.5px solid currentColor;
+    }
+    .chip-coral  { color: var(--coral);  background: rgba(255,107,107,0.08); }
+    .chip-sky    { color: var(--sky);    background: rgba(17,138,178,0.08); }
+    .chip-mint   { color: #05a97e;       background: rgba(6,214,160,0.1); }
+    .chip-purple { color: var(--purple); background: rgba(155,93,229,0.08); }
+    .chip-gold   { color: #c9960a;       background: rgba(255,209,102,0.15); }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 2.5rem; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-label .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+
+    h2.section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: #555;
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.75rem;
+      border: 1.5px solid rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+    .card p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #666;
+    }
+    .card .placeholder-text {
+      font-style: italic;
+      color: #aaa;
+      font-size: 0.82rem;
+    }
+
+    /* section accent colors */
+    #leadership .card::before { background: linear-gradient(90deg, var(--coral), var(--gold)); }
+    #business   .card::before { background: linear-gradient(90deg, var(--sky), var(--mint)); }
+    #technology .card::before { background: linear-gradient(90deg, var(--purple), var(--sky)); }
+    #career     .card::before { background: linear-gradient(90deg, var(--gold), var(--coral)); }
+    #wellness   .card::before { background: linear-gradient(90deg, var(--mint), var(--purple)); }
+
+    /* section bg accents */
+    #leadership { background: #fff8f8; }
+    #business   { background: #f0fbff; }
+    #technology { background: #f7f0ff; }
+    #career     { background: #fffbf0; }
+    #wellness   { background: #f0fff8; }
+
+    /* ── SECTION LABELS ── */
+    #leadership .section-label { color: var(--coral);  }
+    #leadership .dot           { background: var(--coral); }
+    #business   .section-label { color: var(--sky);    }
+    #business   .dot           { background: var(--sky); }
+    #technology .section-label { color: var(--purple); }
+    #technology .dot           { background: var(--purple); }
+    #career     .section-label { color: #c9960a;       }
+    #career     .dot           { background: var(--gold); }
+    #wellness   .section-label { color: #05a97e;       }
+    #wellness   .dot           { background: var(--mint); }
+
+    /* ── FULL-WIDTH HIGHLIGHT CARD ── */
+    .highlight-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .highlight-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--gold);
+    }
+    .highlight-card p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ── SKILLS BAR ── */
+    .skills-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+    .skill-row label {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .skill-bar {
+      height: 8px; border-radius: 999px;
+      background: rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--sky));
+      transition: width 1s ease;
+    }
+
+    /* ── WELLNESS GRID ── */
+    .wellness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .wellness-pill {
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1.5px solid rgba(0,0,0,0.07);
+      background: #fff;
+    }
+    .wellness-pill h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0.5rem 0 0.4rem;
+    }
+    .wellness-pill p {
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: #fff; font-family: 'Syne', sans-serif; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── DIVIDER ── */
+    .squiggle {
+      width: 60px; height: 6px;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+    }
+    #leadership .squiggle { background: var(--coral); }
+    #business   .squiggle { background: var(--sky); }
+    #technology .squiggle { background: var(--purple); }
+    #career     .squiggle { background: var(--gold); }
+    #wellness   .squiggle { background: var(--mint); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      section { padding: 4rem 1.25rem; }
+      #hero { padding: 7rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ic<span>★</span>portfolio</div>
+  <ul>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#wellness">Wellness</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-tag">Rebecca Dean · Digital Portfolio</div>
+  <h1 class="hero-name"><br/><span class="accent">Rebecca Dean</span><br/></h1>
+  <p class="hero-sub">
+    A 14-week journey of growth across leadership, business, technology, career planning, and wellness. This is my story.
+  </p>
+  <div class="hero-chips">
+    <span class="chip chip-coral">Leadership</span>
+    <span class="chip chip-sky">Business</span>
+    <span class="chip chip-purple">Technology</span>
+    <span class="chip chip-gold">Career Planning</span>
+    <span class="chip chip-mint">Wellness</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#leadership" class="btn btn-primary">Explore My Work</a>
+    <a href="mailto:youremail@email.com" class="btn btn-outline">Contact Me</a>
+  </div>
+</section>
+
+<!-- ══════════ 1. LEADERSHIP ══════════ -->
+<section id="leadership">
+  <div class="section-label"><span class="dot"></span>Section 01</div>
+  <h2 class="section-title">Leadership</h2>
+  <div class="squiggle"></div>
+  <p class="section-intro">
+    How I showed up, stepped up, and led — through actions, projects, and reflection throughout the i.c.stars program.
+  </p>
+
+  <div class="highlight-card">
+    <h3>✦ My Leadership Philosophy</h3>
+    <p class="placeholder-text">I believe leadership is about support, not knowing everything. Strong leaders help teams stay organized, listen intentionally, and create safe spaces for all voices to be heard. When people feel supported, they perform with confidence.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Team Week</h3>
+      <p class="placeholder-text">Team Week pushed me outside my comfort zone and strengthened my leadership skills. I learned that growth and leadership begin with self‑awareness and collaboration.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎁</div>
+      <h3>Gifts Project</h3>
+      <p class="placeholder-text">During the Gifts Project, my team built a website to help KCPS staff troubleshoot common tech issues and reduce IT tickets. I helped research and build the solution using Microsoft Power Apps and SharePoint, tools I had never used before. This project strengthened my problem‑solving skills and showed me how persistence leads to real‑world impact.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>Community Role</h3>
+      <p class="placeholder-text">In my community role, I stepped into leadership by supporting my team, keeping us organized, and helping solve problems together. I contributed to a community‑impact project with KCPS by helping build a website that supports teachers and reduces strain on the IT department. This experience showed me the importance of service, collaboration, and using my skills to support others.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🫖</div>
+      <h3>Tea Host Experience</h3>
+      <p class="placeholder-text">The Tea Debriefs gave me real insight from professionals already in the field. Hearing “You are going to be told no a lot — smile, it’s practice” helped me see rejection as growth, not failure. These conversations taught me to embrace mistakes, stay resilient, and keep showing up.</p>
+      </div>
+
+        <div class="card">
+      <div class="card-icon">💬</div>
+      <h3>Giving & Receiving Feedback</h3>
+      <p class="placeholder-text">[]</p> I learned that feedback is essential for growth and skill development. It helps me understand where I can improve and how to get better. I focus on applying feedback by staying open‑minded, listening carefully, and taking action to improve.</p>
+  </div>
+</section>
+
+<!-- ══════════ 2. BUSINESS ══════════ -->
+<section id="business">
+  <div class="section-label"><span class="dot"></span>Section 02</div>
+  <h2 class="section-title">Business</h2>
+  <div class="squiggle"></div>
+  <p class="section-intro">
+    Growing as a business thinker and emerging consultant — from client projects to company engagement days.
+  </p>
+
+  <div class="highlight-card">
+    <h3>✦ Client Project Overview</h3>
+    <p class="placeholder-text">Our client’s IT department was overwhelmed by support tickets from staff. Our team created a mock troubleshooting website to help teachers resolve common issues before submitting a ticket. This solution reduced strain on IT while helping staff find faster answers.
+</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h3>Consulting Company</h3>
+      <p class="placeholder-text">CyberSmite developed a website for KCPS to help reduce help desk tickets, but we faced early challenges with communication and organization. Without clear roles, tasks were scattered and progress was slow. We overcame these barriers by improving communication and assigning specific responsibilities to each team member. Once we became more organized, collaboration improved and the project moved forward more efficiently. This experience showed me how overcoming challenges as a team leads to stronger results.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Proposal Presentation</h3>
+      <p class="placeholder-text">When we first received the RFP, our team highlighted all key requirements and constraints to ensure we met every expectation. This helped us stay focused and aligned throughout the proposal process. If I were to do it again, I would spend more time rehearsing the presentation to improve confidence and delivery.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>Company Engagement Days</h3>
+      <p class="placeholder-text">I was surprised to learn that many successful people in tech started their careers in banking or other non‑technical fields. I also noticed that the people who were most happy and fulfilled in their jobs were those who worked closely with others. This showed me that success in tech is not just about technical skills, but also about people, collaboration, and communication.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧑‍💼</div>
+      <h3>Mentors & Guest Consultants</h3>
+      <p class="placeholder-text">Working with mentors and guest consultants provided valuable insight into professional expectations and growth. I received feedback on my communication, technical understanding, and approach to problem‑solving. I focused on listening carefully, asking clarifying questions, and applying feedback immediately to improve my work. When adjustments were suggested, I adapted by changing my approach and being more intentional in how I contributed. These experiences helped me become more confident, receptive to feedback, and flexible in professional settings.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Allskates & Tea Guests</h3>
+      <p class="placeholder-text">The Tea Guests provided valuable insight on how to keep going when times get tough. They emphasized the importance of staying positive during challenges and not giving up when things feel difficult. I also learned how important it is to step back, support others, and help to the best of my ability. These conversations reinforced the value of resilience, compassion, and teamwork.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Career Development</h3>
+      <p class="placeholder-text">Working with Shanda, our Talent Placement Specialist, helped me learn how to clearly tell my story as I transition into technology. She supported me in building my resume and setting up my LinkedIn profile to better reflect my skills and experience. I also learned how to start professional conversations and strengthen my networking skills. Throughout the process, Shanda provided consistent guidance and encouragement, which helped me grow my confidence. Through this experience, I realized I am most interested in help desk roles or entry‑level cybersecurity positions, where I can support users, solve problems, and continue developing my technical skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 3. TECHNOLOGY ══════════ -->
+<section id="technology">
+  <div class="section-label"><span class="dot"></span>Section 03</div>
+  <h2 class="section-title">Technology</h2>
+  <div class="squiggle"></div>
+  <p class="section-intro">
+    What I built, how I built it, and what I learned along the way — from Geek Week to my final web application.
+  </p>
+
+  <div class="highlight-card">
+    <h3>✦ My Web Application</h3>
+    <p class="placeholder-text"> built a responsive web application to help KCPS teachers troubleshoot common technology issues across desktop and mobile devices. The application reduces repeated help desk tickets by guiding users through simple, step‑by‑step troubleshooting. I worked on the front‑end design, back‑end navigation logic, and testing to ensure the app was responsive, functional, and easy to use. This project strengthened my problem‑solving skills and demonstrated how user‑focused technology can solve real business problems.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>When Coding "Clicked"</h3>
+      <p class="placeholder-text">During week 9, coding finally started to click for me while working with Power Apps. I struggled at first to look at examples and understand how to apply them to my own code. Even when it felt confusing, I kept pushing myself to practice and experiment. Over time, the pieces began to come together, and I gained confidence in my ability to build and troubleshoot features. Now, I feel comfortable working through challenges and I’m honestly thriving in the process</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗓️</div>
+      <h3>Geek Week</h3>
+      <p class="placeholder-text">Geek Week was extremely stressful, especially with the requirement to solve twelve SQL queries under tight time limits. Each query had to be tested and completed within just a few minutes, which added significant pressure. I struggled with several of the queries, but I kept a mindset of being excited to fail because each attempt brought me closer to the correct answer. Throughout the week, my typing speed improved due to constant practice and timed exercises, which helped me work more efficiently. This experience strengthened my resilience, problem‑solving skills, and confidence under pressure.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐛</div>
+      <h3>Debugging & Testing</h3>
+      <p class="placeholder-text">When I first started debugging, it felt like alien technology and was very overwhelming. It took time to understand what I was looking at and how to approach issues. While I still face challenges, I am slowly becoming better at identifying what is wrong with my code. I now test step by step and try to understand the problem before asking for help. This growth has helped me become more confident in troubleshooting.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔀</div>
+      <h3>GitHub & Version Control</h3>
+      <p class="placeholder-text">GitHub has been one of the most challenging tools for me to learn and navigate. However, with consistent practice, my skills continue to improve each day. I’m becoming more comfortable with version control, tracking changes, and collaborating through code.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud & Business Tools</h3>
+      <p class="placeholder-text">I have experience using Microsoft 365, including Outlook and Outlook Calendar, to manage email communication, meetings, and schedules in a professional setting. I regularly used Microsoft Teams for collaboration, messaging, and virtual meetings. I also worked with Google Drive and SharePoint to store, organize, and collaborate on documents and shared files. These tools helped me stay organized, communicate effectively, and work efficiently in team‑based environments.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⌨️</div>
+      <h3>Typing & Productivity</h3>
+      <p class="placeholder-text">I  started the program typing at around 5 WPM and increased my speed to 20 WPM over the 14 weeks. While I have not yet reached 40 WPM, my improvement shows consistent practice and growth. As my typing speed increased, so did my productivity, especially during timed exercises, SQL work, and daily tasks. This progress helped me work more efficiently and stay focused under time constraints.</p>
+    </div>
+  </div>
+
+  <!-- Skills bars -->
+  <div style="margin-top: 2.5rem; background: #fff; border-radius: 20px; padding: 2rem; border: 1.5px solid rgba(0,0,0,0.07);">
+    <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; color: var(--navy); margin-bottom: 1.25rem;">Technical Skills</h3>
+    <div class="skills-list">
+      <div class="skill-row">
+        <label><span>HTML / CSS</span><span>Replace with your level</span></label>
+        <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-row">
+        <label><span>JavaScript</span><span>Replace with your level</span></label>
+        <div class="skill-bar"><div class="skill-fill" style="width: 20%"></div></div>
+      </div>
+      <div class="skill-row">
+        <label><span>SQL</span><span>Replace with your level</span></label>
+        <div class="skill-bar"><div class="skill-fill" style="width: 20%"></div></div>
+      </div>
+      <div class="skill-row">
+        <label><span>GitHub</span><span>Replace with your level</span></label>
+        <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+      </div>
+      <div class="skill-row">
+        <label><span>Excel / Google Sheets</span><span>Replace with your level</span></label>
+        <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 4. CAREER PLANNING ══════════ -->
+<section id="career">
+  <div class="section-label"><span class="dot"></span>Section 04</div>
+  <h2 class="section-title">Career Planning</h2>
+  <div class="squiggle"></div>
+  <p class="section-intro">
+    Where I was, where I am, and where I'm going. My story of professional transformation and ambition.
+  </p>
+
+  <div class="highlight-card">
+    <h3>✦ My Mission Statement</h3>
+    <p class="placeholder-text"> My mission is to lead with integrity and respect while using technology to help and support others.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🗺️</div>
+      <h3>Short & Long-Term Career Plans</h3>
+      <p class="placeholder-text">After completing i.c.stars, my short‑term goal is to secure a help desk agent position where I can gain hands‑on experience supporting users and solving technical issues. While working in this role, I plan to continue studying for the CompTIA Security+ certification and further develop my technical skills. My long‑term goal is to advance into a cybersecurity role, where I can help protect systems, support users, and contribute to secure technology environments.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏷️</div>
+      <h3>My Professional Brand</h3>
+      <p class="placeholder-text">I approach every task as if it is the most important one. If I am trusted with a job, I will give my full effort and dedication. I am dependable, eager to learn, and committed to growing both professionally and technically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Roles I'm Most Interested In</h3>
+      <p class="placeholder-text">I am interested in entry‑level technology roles, with a strong preference for working as a Help Desk Agent as my first position in tech. I am also open to opportunities in SharePoint development and entry‑level cybersecurity, as I enjoy problem‑solving and supporting users. My goal is to start in a role where I can learn, grow, and gain hands‑on experience while providing reliable support. I am eager to contribute, continue developing my skills, and build a long‑term career in technology.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏦</div>
+      <h3>Workshops: Accenture, Capital One, Salesforce</h3>
+      <p class="placeholder-text">The SelectQuote workshop helped me understand how different roles use various tools and how departments stay connected. It also showed me how valuable it is to quickly learn and navigate multiple systems in a professional environment</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <h3>Resume & Job Search</h3>
+      <p class="placeholder-text">When working on my resume, I learned the importance of using clear metrics and relevant keywords so it can be accurately read by applicant tracking systems (ATS). I learned how to tailor my resume with measurable results and job‑specific language to better reflect my skills and experience. This helped me understand how resumes are evaluated and how to present my qualifications more effectively.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Career Goals Timeline</h3>
+      <p class="placeholder-text">I want to start as a help desk agent and grow within the company by learning, taking on responsibility, and advancing my skills</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 5. WELLNESS ══════════ -->
+<section id="wellness">
+  <div class="section-label"><span class="dot"></span>Section 05</div>
+  <h2 class="section-title">Wellness</h2>
+  <div class="squiggle"></div>
+  <p class="section-intro">
+    How I built habits in financial, emotional, mental, and physical wellness throughout the program — becoming my own health advocate.
+  </p>
+  <div class="wellness-grid">
+    <div class="wellness-pill">
+      <div style="font-size: 1.5rem">💰</div>
+      <h4>Financial Wellness</h4>
+      <p class="placeholder-text">Through financial wellness workshops, I learned the importance of budgeting, tracking spending, and setting realistic financial goals. I gained a better understanding of how credit works and steps I can take to improve my credit score. These lessons helped me feel more prepared to manage my finances responsibly as I enter the workforce.</p>
+    </div>
+    <div class="wellness-pill">
+      <div style="font-size: 1.5rem">💛</div>
+      <h4>Emotional Wellness</h4>
+      <p class="placeholder-text">I’ve been learning to balance how I feel in the moment with logical thinking. Through reflection, I’ve become more aware of my emotions, challenged self‑doubt, and built stronger emotional resilience.</p>
+    </div>
+    <div class="wellness-pill">
+      <div style="font-size: 1.5rem">🧠</div>
+      <h4>Mental Wellness</h4>
+      <p class="placeholder-text">When I felt stressed or overwhelmed, I used reflection, breaks, and organization to reset my focus. Journaling helped me check in with myself and recognize burnout before it became overwhelming. These strategies helped me stay grounded and productive.</p>
+    </div>
+    <div class="wellness-pill">
+      <div style="font-size: 1.5rem">🏃</div>
+      <h4>Physical Wellness</h4>
+      <p class="placeholder-text">I worked on improving my physical wellness by tracking hydration, sleep, and daily movement. Making small changes to my routine helped me stay more energized and focused. I also identified local resources I plan to use to support long‑term physical health</p>
+    </div>
+  </div>
+
+  <div class="highlight-card" style="margin-top: 1.5rem;">
+    <h3>✦ I Am My Own Health Advocate</h3>
+    <p class="placeholder-text">Over the last 10 weeks, I realized how important wellness days are in the tech industry. Taking time to pause, reset, and care for my wellbeing helped me stay focused, motivated, and resilient. I’ve learned that prioritizing wellness is essential for long‑term success in fast‑paced environments like tech.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Your Name Here</strong> &nbsp;·&nbsp; i.c.stars C6 Cohort &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="mailto:rdean@i.c.stars.org">rdean@i.c.stars.org</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/rebecca-dean-48a7663a7/" target="_blank">LinkedIn</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/dashboard" target="_blank">GitHub</a>
+  </p>
+  <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.5;">Built with HTML, CSS & care · i.c.stars Digital Portfolio Assignment</p>
+</footer>
+
+</body>
+</html>
